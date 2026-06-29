@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wine Classification</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🍷 Wine Classification</h1>
+
+        <p class="subtitle">
+            Predict the wine category using Machine Learning
+        </p>
+
+        <form action="/predict" method="POST">
+
+            {% for feature in features %}
+
+            <div class="input-box">
+
+                <label>{{ feature }}</label>
+
+                <input
+                    type="number"
+                    step="any"
+                    name="{{ feature }}"
+                    placeholder="Enter {{ feature }}"
+                    required>
+
+            </div>
+
+            {% endfor %}
+
+            <button type="submit">
+                🔍 Predict Wine Class
+            </button>
+
+        </form>
+
+        {% if prediction is defined %}
+
+        <div class="result">
+
+            <h2>Prediction Result</h2>
+
+            <h1>
+                🍷 Wine Class {{ prediction }}
+            </h1>
+
+            {% if confidence %}
+
+            <p>
+                Confidence Score:
+                <strong>{{ confidence }}%</strong>
+            </p>
+
+            <div class="progress">
+
+                <div
+                    class="progress-bar"style="width: {{ confidence }}%;">
+
+                    {{ confidence }}%
+
+                </div>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+        {% endif %}
+
+        <div class="footer">
+
+            <p>
+                Developed with ❤️ using Flask & Machine Learning
+            </p>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
